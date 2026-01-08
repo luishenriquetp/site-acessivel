@@ -1,0 +1,410 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
+
+/* Fonte escalável */
+html {
+  font-size: 100%;
+}
+
+/* Variáveis de cor */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --link: #987b1a;
+  --focus: #ffbf00;
+}
+
+section,
+main {
+  scroll-margin-top: 56px;
+}
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Alto contraste */
+.alto-contraste {
+  --bg: #000000;
+  --text: #ffffff;
+  --link: #ffff00;
+  --focus: #00ffff;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 8rem;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  background: #000;
+  color: #fff;
+  padding: 12px 20px;
+  z-index: 10000;
+  font-size: 16px; /* fixo */
+  line-height: 1.3;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+body.alto-contraste .skip-link {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 12px rgba(255,255,255,0.6);
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+
+
+/* Para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* Layout */
+header, section, footer {
+  padding: 1rem 2rem;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9000;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+
+body.alto-contraste nav {
+  background: #000;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;       /* centraliza verticalmente */
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 1rem;
+  height: 56px;
+}
+
+nav li {
+  height: 100%;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a:focus {
+  background: #f0f0f0;
+}
+
+body.alto-contraste nav a:hover,
+body.alto-contraste nav a:focus {
+  background: #000;
+  outline: 2px solid #fff;
+}
+
+/* item ativo */
+nav a.ativo {
+  background: #e5e5e5;
+  border-bottom-color: var(--link);
+  font-weight: 600;
+}
+
+body.alto-contraste nav a.ativo {
+  background: #000;
+  border-bottom-color: #fff;
+}
+
+
+/* Barra de acessibilidade */
+.acessibilidade {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Foco visível */
+body.acessibilidade-ativa :focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+body:not(.acessibilidade-ativa) :focus {
+  outline: none;
+}
+
+
+/* Botões */
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+/* Imagens responsivas */
+/* img {
+  float: left; /* Move a imagem para a esquerda 
+  margin-top:50px;
+  width: 300px; /* Define uma largura para a imagem (opcional) 
+  height: auto; /* Mantém a proporção original 
+} */
+#sobre, #quarta {
+  background-color:#ccc;
+}
+
+.fab-acessibilidade {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 10000;
+}
+
+
+#fab-toggle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+
+#menu-acessibilidade {
+  position: absolute;
+  bottom: 70px;       /* acima do botão */
+  right: 0;           /* alinhado à direita do botão */
+  min-width: 180px;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg);
+  padding: 0.75rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+body.alto-contraste #menu-acessibilidade {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 12px rgba(255,255,255,0.6);
+}
+
+#menu-acessibilidade.menu-aberto {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#menu-acessibilidade.menu-fechado {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+
+#menu-acessibilidade button {
+  width: 100%;
+}
+.hero {
+
+  min-height: calc(100vh);
+  padding: 4rem 1.5rem;
+
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.75), rgba(0,0,0,0.35)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+
+  background-size: cover;
+  background-position: center;
+
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color:#fff;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.5rem;
+  color:#fff;
+}
+
+
+
+.hero-cta {
+  display: inline-block;
+  background: var(--link);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  /* Garantir que o botão do hero não estique */
+  width: auto;
+  align-self: center;
+  max-width: max-content;
+}
+
+.hero-cta:hover,
+.hero-cta:focus {
+  filter: brightness(1.1);
+}
+
+/* Alto contraste */
+body.alto-contraste .hero {
+  background: #000;
+  border-bottom: 2px solid #fff;
+  box-shadow: none;
+}
+
+
+
+
+body.alto-contraste .hero-cta {
+  background: #fff;
+  color: #000;
+}
+/* Formulário de contato */
+
+.form-contato {
+  max-width: 480px;
+  margin: 3rem auto 1rem; /* centraliza */
+  padding: 2rem;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+body.alto-contraste .form-contato {
+  background: #000;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+
+.form-contato .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-contato label {
+  font-weight: 600;
+}
+
+.form-contato input,
+.form-contato select,
+.form-contato textarea {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form-contato input:focus,
+.form-contato select:focus,
+.form-contato textarea:focus {
+  outline: 3px solid var(--focus);
+  border-color: var(--link);
+}
+
+.btn-enviar {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--link);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.btn-enviar:hover,
+.btn-enviar:focus {
+  filter: brightness(1.1);
+}
+
+body.alto-contraste .btn-enviar {
+  background: #fff;
+  color: #000;
+  filter: none;
+}
+
+
+/* Preferências do sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 480px) {
+  #menu-acessibilidade {
+    right: 0;
+    left: auto;
+    max-width: 90vw;
+  }
+}
